@@ -1,280 +1,303 @@
-if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
-		if frame then
-			frame:Destroy()
-		end
-		mobile = game:GetService("UserInputService").TouchEnabled
+_G.auto_farming2345 = false
+if _G.auto_farming2345 == true then return end
+_G.auto_farming2345 = true
 
-		if mobile == false then
-			local function safeUnlockMouse()
-				if type(unlockMouse) == "function" then
-					local success, err = pcall(unlockMouse)
+queue_on_teleport([[
+
+if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
+	if frame then
+		frame:Destroy()
+	end
+	mobile = game:GetService("UserInputService").TouchEnabled
+
+	if mobile == false then
+		local function safeUnlockMouse()
+			if type(unlockMouse) == "function" then
+				local success, err = pcall(unlockMouse)
+			end
+		end
+		safeUnlockMouse()
+	end
+	gui = Instance.new("ScreenGui")
+	gui.Parent = game.CoreGui
+	gui.Name = "EZKA HUB AUTO FARM"
+	gui.IgnoreGuiInset = true
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 999999998
+
+
+	local background = Instance.new("Frame")
+	background.Parent = gui
+	background.Size = UDim2.new(1, 0, 1, 0)
+	background.BackgroundTransparency = 0.5
+	background.BorderSizePixel = 0
+	background.Position = UDim2.new(0.5, 0, 0.5, 0)
+	background.AnchorPoint = Vector2.new(0.5, 0.5)
+	background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	local title = Instance.new("TextLabel")
+	title.Parent = gui
+	title.Size = UDim2.new(0.6, 0, 0.1, 0)
+	title.Position = UDim2.new(0.5, 0, 0.15, 0)
+	title.AnchorPoint = Vector2.new(0.5, 0.5)
+	title.BackgroundTransparency = 1
+	title.TextColor3 = color1
+	title.TextScaled = true
+	title.Text = "EZKA HUB AUTO FARM"
+	title.Font = Enum.Font.Sarpanch
+	local BoolValue = Instance.new("BoolValue")
+	BoolValue.Parent = title
+	BoolValue.Value = true
+	BoolValue.Name = "Animate"
+	local f = Instance.new("Frame")
+	f.Parent = gui
+	f.Size = UDim2.new(0.4, 0, 0.005, 0)
+	f.Position = UDim2.new(0.5, 0, 0.25, 0)
+	f.BackgroundColor3 = color1
+	f.BorderSizePixel = 0
+	f.AnchorPoint = Vector2.new(0.5, 0)
+	local UICorner = Instance.new("UICorner")
+	UICorner.Parent = f
+	UICorner.CornerRadius = UDim.new(999, 0)
+	local Stop_button = Instance.new("TextButton")
+	Stop_button.Parent = gui
+	Stop_button.Size = UDim2.new(0.3, 0, 0.1, 0)
+	Stop_button.Position = UDim2.new(0.5, 0, 0.8, 0)
+	Stop_button.AnchorPoint = Vector2.new(0.5, 0.5)
+	Stop_button.TextScaled = true
+	Stop_button.Text = "Stop AutoFarm"
+	Stop_button.BackgroundColor3 = color2
+	Stop_button.TextColor3 = color1
+	Stop_button.BorderSizePixel = 0
+	Stop_button.Font = Enum.Font.Sarpanch
+	Stop_button.MouseButton1Click:Connect(function()
+		game.Players.LocalPlayer:Kick("EZKA HUB: AutoFarm Stopped")
+	end)
+	local title = Instance.new("TextLabel")
+	title.Parent = gui
+	title.Size = UDim2.new(0.6, 0, 0.06, 0)
+	title.Position = UDim2.new(0.5, 0, 0.67, 0)
+	title.AnchorPoint = Vector2.new(0.5, 1)
+	title.BackgroundTransparency = 1
+	title.TextColor3 = color2
+	title.TextScaled = true
+	title.Text = "You can be AFK, we'll take care of everything."
+	title.Font = Enum.Font.Sarpanch
+	local UICorner2 = Instance.new("UICorner")
+	UICorner2.Parent = Stop_button
+	UICorner2.CornerRadius = UDim.new(0.1, 0)
+	local function fadwlkijbhs()
+		if game.PlaceId == 14896802601 then
+			local Players = game:GetService("Players")
+			local RunService = game:GetService("RunService")
+			local TweenService = game:GetService("TweenService")
+			local PathfindingService = game:GetService("PathfindingService")
+			local Lighting = game:GetService("Lighting")
+			local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+			local player = Players.LocalPlayer
+			local SkipRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("IntroCutsceneSkip")
+			local EndCutsceneRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("EndCutsceneSkip")
+			local ContinueRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Continue")
+			local CurrentObjective = ReplicatedStorage:WaitForChild("GameState"):WaitForChild("Objective")
+
+			local SPEED = 20
+			local Y_OFFSET = 2.5
+			local ARRIVE_RADIUS = 2
+
+			local RADIO_POINT = Vector3.new(-52.49326705932617, 4.200000286102295, -43.77676010131836)
+			local RADIO_HOUSE = Vector3.new(-39.894039154052734, 6.174975872039795, -40.52067565917969)
+			local BED_POINT = Vector3.new(-40.800392150878906, 23.799976348876953, -75.90068054199219)
+			local SURVIVE_POINT_1 = Vector3.new(3.1013498306274414, 26.199953079223633, -63.3094482421875)
+			local SURVIVE_POINT_2 = Vector3.new(6.659876346588135, 26.1999568939209, -64.8821792602539)
+
+			local can_dasy = true
+			local zavali_eblo = false
+			local currentTween = nil
+			local cancelToken = 0
+			local killed = false
+
+			do
+				local conn
+				conn = RunService.RenderStepped:Connect(function()
+					if player.Character then
+						conn:Disconnect()
+					else
+						SkipRemote:FireServer()
+					end
+				end)
+			end
+
+
+			while not player.Character do
+				task.wait(0.1)
+			end
+			while not player.Character:FindFirstChild("HumanoidRootPart") do
+				task.wait(0.1)
+			end
+
+			task.spawn(function()
+				while not killed do
+					local char = player.Character
+					if char then
+						local temp = char:FindFirstChild("Temperature")
+						if temp then
+							pcall(function()
+								temp.Disabled = true
+							end)
+							pcall(function()
+								temp.Value = false
+							end)
+						end
+					end
+					task.wait(0.1)
+				end
+			end)
+
+			task.spawn(function()
+				while not killed do
+					local ok, clockTime = pcall(function()
+						return Lighting.ClockTime
+					end)
+					if ok and clockTime >= 6 then
+						local gui = player:FindFirstChild("PlayerGui")
+						local dialogue = gui and gui:FindFirstChild("DialogueUI")
+						local endFrame = dialogue and dialogue:FindFirstChild("EndFrame")
+						if endFrame then
+							local transparency = endFrame.BackgroundTransparency
+							if transparency > 0 then
+								pcall(function()
+									EndCutsceneRemote:FireServer()
+								end)
+							else
+								pcall(function()
+									writefile("ezka/auto_farm.txt",tostring(os.time()))
+									ContinueRemote:FireServer(false)
+								end)
+							end
+						end
+					end
+					task.wait(0.1)
+				end
+			end)
+
+			local function cancelTween()
+				if currentTween then
+					currentTween:Cancel()
+					currentTween = nil
 				end
 			end
-			safeUnlockMouse()
-		end
-		gui = Instance.new("ScreenGui")
-		gui.Parent = game.CoreGui
-		gui.Name = "EZKA HUB AUTO FARM"
-		gui.IgnoreGuiInset = true
-		gui.ResetOnSpawn = false
-		gui.DisplayOrder = 999999998
-		
-		
-		local background = Instance.new("Frame")
-		background.Parent = gui
-		background.Size = UDim2.new(1, 0, 1, 0)
-		background.BackgroundTransparency = 0.5
-		background.BorderSizePixel = 0
-		background.Position = UDim2.new(0.5, 0, 0.5, 0)
-		background.AnchorPoint = Vector2.new(0.5, 0.5)
-		background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-		local title = Instance.new("TextLabel")
-		title.Parent = gui
-		title.Size = UDim2.new(0.6, 0, 0.1, 0)
-		title.Position = UDim2.new(0.5, 0, 0.15, 0)
-		title.AnchorPoint = Vector2.new(0.5, 0.5)
-		title.BackgroundTransparency = 1
-		title.TextColor3 = color1
-		title.TextScaled = true
-		title.Text = "EZKA HUB AUTO FARM"
-		title.Font = Enum.Font.Sarpanch
-		local BoolValue = Instance.new("BoolValue")
-		BoolValue.Parent = title
-		BoolValue.Value = true
-		BoolValue.Name = "Animate"
-		local f = Instance.new("Frame")
-		f.Parent = gui
-		f.Size = UDim2.new(0.4, 0, 0.005, 0)
-		f.Position = UDim2.new(0.5, 0, 0.25, 0)
-		f.BackgroundColor3 = color1
-		f.BorderSizePixel = 0
-		f.AnchorPoint = Vector2.new(0.5, 0)
-		local UICorner = Instance.new("UICorner")
-		UICorner.Parent = f
-		UICorner.CornerRadius = UDim.new(999, 0)
-		local Stop_button = Instance.new("TextButton")
-		Stop_button.Parent = gui
-		Stop_button.Size = UDim2.new(0.3, 0, 0.1, 0)
-		Stop_button.Position = UDim2.new(0.5, 0, 0.8, 0)
-		Stop_button.AnchorPoint = Vector2.new(0.5, 0.5)
-		Stop_button.TextScaled = true
-		Stop_button.Text = "Stop AutoFarm"
-		Stop_button.BackgroundColor3 = color2
-		Stop_button.TextColor3 = color1
-		Stop_button.BorderSizePixel = 0
-		Stop_button.Font = Enum.Font.Sarpanch
-		Stop_button.MouseButton1Click:Connect(function()
-			game.Players.LocalPlayer:Kick("EZKA HUB: AutoFarm Stopped")
-		end)
-		local title = Instance.new("TextLabel")
-		title.Parent = gui
-		title.Size = UDim2.new(0.6, 0, 0.06, 0)
-		title.Position = UDim2.new(0.5, 0, 0.67, 0)
-		title.AnchorPoint = Vector2.new(0.5, 1)
-		title.BackgroundTransparency = 1
-		title.TextColor3 = color2
-		title.TextScaled = true
-		title.Text = "You can be AFK, we'll take care of everything."
-		title.Font = Enum.Font.Sarpanch
-		local UICorner2 = Instance.new("UICorner")
-		UICorner2.Parent = Stop_button
-		UICorner2.CornerRadius = UDim.new(0.1, 0)
-		local function fadwlkijbhs()
-			if game.PlaceId == 14896802601 then
-				local Players = game:GetService("Players")
-				local RunService = game:GetService("RunService")
-				local TweenService = game:GetService("TweenService")
-				local PathfindingService = game:GetService("PathfindingService")
-				local Lighting = game:GetService("Lighting")
-				local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-				local player = Players.LocalPlayer
-				local SkipRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("IntroCutsceneSkip")
-				local EndCutsceneRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("EndCutsceneSkip")
-				local ContinueRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Continue")
-				local CurrentObjective = ReplicatedStorage:WaitForChild("GameState"):WaitForChild("Objective")
+			local function stopAll()
+				killed = true
+				cancelToken += 1
+				cancelTween()
+			end
 
-				local SPEED = 20
-				local Y_OFFSET = 2.5
-				local ARRIVE_RADIUS = 2
+			if _G.stopTeleport then
+				pcall(_G.stopTeleport)
+			end
+			_G.stopTeleport = stopAll
 
-				local RADIO_POINT = Vector3.new(-52.49326705932617, 4.200000286102295, -43.77676010131836)
-				local RADIO_HOUSE = Vector3.new(-39.894039154052734, 6.174975872039795, -40.52067565917969)
-				local BED_POINT = Vector3.new(-40.800392150878906, 23.799976348876953, -75.90068054199219)
-				local SURVIVE_POINT_1 = Vector3.new(3.1013498306274414, 26.199953079223633, -63.3094482421875)
-				local SURVIVE_POINT_2 = Vector3.new(6.659876346588135, 26.1999568939209, -64.8821792602539)
+			local function horizontalDistance(a, b)
+				local d = a - b
+				d = Vector3.new(d.X, 0, d.Z)
+				return d.Magnitude
+			end
 
-				local can_dasy = true
-				local zavali_eblo = false
-				local currentTween = nil
-				local cancelToken = 0
-				local killed = false
+			local function simplifyPath(raw, character)
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Exclude
+				params.RespectCanCollide = false
 
-				do
-					local conn
-					conn = RunService.RenderStepped:Connect(function()
-						if player.Character then
-							conn:Disconnect()
-						else
-							SkipRemote:FireServer()
-						end
-					end)
+				local filter = { character }
+				local doors = workspace:FindFirstChild("Doors")
+				if doors then
+					table.insert(filter, doors)
 				end
+				params.FilterDescendantsInstances = filter
 
+				local points = {}
+				local i = 1
+				while i <= #raw do
+					local farthest = i
+					for j = #raw, i + 1, -1 do
+						if not workspace:Raycast(raw[i], raw[j] - raw[i], params) then
+							farthest = j
+							break
+						end
+					end
+					table.insert(points, raw[farthest])
+					i = farthest + 1
+				end
+				return points
+			end
 
-				while not player.Character do
+			local function waitTweenDone(token)
+				while currentTween and currentTween.PlaybackState == Enum.PlaybackState.Playing do
+					if killed or token ~= cancelToken then
+						return false
+					end
+					if can_dasy ~= true then
+						cancelToken += 1
+						cancelTween()
+						return false
+					end
 					task.wait(0.1)
 				end
-				while not player.Character:FindFirstChild("HumanoidRootPart") do
-					task.wait(0.1)
+				return true
+			end
+
+			local function teleportPath(targetPosition)
+				local token = cancelToken
+
+				local character = player.Character
+				if not character then
+					return
+				end
+				local hrp = character:FindFirstChild("HumanoidRootPart")
+				if not hrp then
+					return
 				end
 
-				task.spawn(function()
-					while not killed do
-						local char = player.Character
-						if char then
-							local temp = char:FindFirstChild("Temperature")
-							if temp then
-								pcall(function()
-									temp.Disabled = true
-								end)
-								pcall(function()
-									temp.Value = false
-								end)
-							end
-						end
-						task.wait(0.1)
-					end
+				local path = PathfindingService:CreatePath({
+					AgentRadius = 2,
+					AgentHeight = 5,
+					AgentCanJump = false,
+				})
+
+				local ok = pcall(function()
+					path:ComputeAsync(hrp.Position, targetPosition)
 				end)
-
-				task.spawn(function()
-					while not killed do
-						local ok, clockTime = pcall(function()
-							return Lighting.ClockTime
-						end)
-						if ok and clockTime >= 6 then
-							local gui = player:FindFirstChild("PlayerGui")
-							local dialogue = gui and gui:FindFirstChild("DialogueUI")
-							local endFrame = dialogue and dialogue:FindFirstChild("EndFrame")
-							if endFrame then
-								local transparency = endFrame.BackgroundTransparency
-								if transparency > 0 then
-									pcall(function()
-										EndCutsceneRemote:FireServer()
-									end)
-								else
-									pcall(function()
-										writefile("ezka/auto_farm.txt",tostring(os.time()))
-										ContinueRemote:FireServer(false)
-									end)
-								end
-							end
-						end
-						task.wait(0.1)
-					end
-				end)
-
-				local function cancelTween()
-					if currentTween then
-						currentTween:Cancel()
-						currentTween = nil
-					end
+				if not ok or path.Status ~= Enum.PathStatus.Success then
+					print("path failed")
+					return
 				end
 
-				local function stopAll()
-					killed = true
-					cancelToken += 1
-					cancelTween()
+				local raw = {}
+				for _, wp in ipairs(path:GetWaypoints()) do
+					table.insert(raw, wp.Position)
 				end
 
-				if _G.stopTeleport then
-					pcall(_G.stopTeleport)
-				end
-				_G.stopTeleport = stopAll
+				for _, pos in ipairs(simplifyPath(raw, character)) do
+					pos = pos + Vector3.new(0, Y_OFFSET, 0)
 
-				local function horizontalDistance(a, b)
-					local d = a - b
-					d = Vector3.new(d.X, 0, d.Z)
-					return d.Magnitude
-				end
-
-				local function simplifyPath(raw, character)
-					local params = RaycastParams.new()
-					params.FilterType = Enum.RaycastFilterType.Exclude
-					params.RespectCanCollide = false
-
-					local filter = { character }
-					local doors = workspace:FindFirstChild("Doors")
-					if doors then
-						table.insert(filter, doors)
-					end
-					params.FilterDescendantsInstances = filter
-
-					local points = {}
-					local i = 1
-					while i <= #raw do
-						local farthest = i
-						for j = #raw, i + 1, -1 do
-							if not workspace:Raycast(raw[i], raw[j] - raw[i], params) then
-								farthest = j
-								break
-							end
-						end
-						table.insert(points, raw[farthest])
-						i = farthest + 1
-					end
-					return points
-				end
-
-				local function waitTweenDone(token)
-					while currentTween and currentTween.PlaybackState == Enum.PlaybackState.Playing do
-						if killed or token ~= cancelToken then
-							return false
-						end
-						if can_dasy ~= true then
-							cancelToken += 1
-							cancelTween()
-							return false
-						end
-						task.wait(0.1)
-					end
-					return true
-				end
-
-				local function teleportPath(targetPosition)
-					local token = cancelToken
-
-					local character = player.Character
-					if not character then
+					if killed or token ~= cancelToken then
 						return
 					end
-					local hrp = character:FindFirstChild("HumanoidRootPart")
-					if not hrp then
+					if can_dasy ~= true then
+						cancelToken += 1
+						cancelTween()
+						return
+					end
+					if not character.Parent or not hrp.Parent then
 						return
 					end
 
-					local path = PathfindingService:CreatePath({
-						AgentRadius = 2,
-						AgentHeight = 5,
-						AgentCanJump = false,
-					})
+					local duration = (pos - hrp.Position).Magnitude / SPEED
+					currentTween = TweenService:Create(hrp, TweenInfo.new(duration, Enum.EasingStyle.Linear), { CFrame = CFrame.new(pos) })
+					currentTween:Play()
 
-					local ok = pcall(function()
-						path:ComputeAsync(hrp.Position, targetPosition)
-					end)
-					if not ok or path.Status ~= Enum.PathStatus.Success then
-						print("path failed")
-						return
-					end
-
-					local raw = {}
-					for _, wp in ipairs(path:GetWaypoints()) do
-						table.insert(raw, wp.Position)
-					end
-
-					for _, pos in ipairs(simplifyPath(raw, character)) do
-						pos = pos + Vector3.new(0, Y_OFFSET, 0)
-
+					while horizontalDistance(pos, hrp.Position) > ARRIVE_RADIUS do
 						if killed or token ~= cancelToken then
 							return
 						end
@@ -286,172 +309,157 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 						if not character.Parent or not hrp.Parent then
 							return
 						end
-
-						local duration = (pos - hrp.Position).Magnitude / SPEED
-						currentTween = TweenService:Create(hrp, TweenInfo.new(duration, Enum.EasingStyle.Linear), { CFrame = CFrame.new(pos) })
-						currentTween:Play()
-
-						while horizontalDistance(pos, hrp.Position) > ARRIVE_RADIUS do
-							if killed or token ~= cancelToken then
-								return
-							end
-							if can_dasy ~= true then
-								cancelToken += 1
-								cancelTween()
-								return
-							end
-							if not character.Parent or not hrp.Parent then
-								return
-							end
-							hrp.AssemblyLinearVelocity = Vector3.zero
-							task.wait(0.1)
-						end
-
-						cancelTween()
+						hrp.AssemblyLinearVelocity = Vector3.zero
 						task.wait(0.1)
+					end
 
-						if killed or token ~= cancelToken or can_dasy ~= true then
-							return
+					cancelTween()
+					task.wait(0.1)
+
+					if killed or token ~= cancelToken or can_dasy ~= true then
+						return
+					end
+				end
+			end
+
+			RunService.RenderStepped:Connect(function()
+				if killed then
+					return
+				end
+
+				local character = player.Character
+				if character then
+					for _, part in ipairs(character:GetChildren()) do
+						if part:IsA("BasePart") then
+							part.CanCollide = false
 						end
+					end
+
+					local hrp = character:FindFirstChild("HumanoidRootPart")
+					if hrp then
+						hrp.AssemblyLinearVelocity = Vector3.zero
 					end
 				end
 
-				RunService.RenderStepped:Connect(function()
-					if killed then
+				if can_dasy ~= true then
+					return
+				end
+
+				if zavali_eblo then
+					return
+				end
+
+				if CurrentObjective.Value == "Listen to the radio" or CurrentObjective.Value == "Go inside your house" then
+					zavali_eblo = true
+					local token = cancelToken
+
+					teleportPath(RADIO_POINT)
+
+					if killed or token ~= cancelToken or can_dasy ~= true then
+						zavali_eblo = false
 						return
 					end
 
-					local character = player.Character
-					if character then
-						for _, part in ipairs(character:GetChildren()) do
-							if part:IsA("BasePart") then
-								part.CanCollide = false
-							end
-						end
-
-						local hrp = character:FindFirstChild("HumanoidRootPart")
-						if hrp then
-							hrp.AssemblyLinearVelocity = Vector3.zero
-						end
-					end
-
-					if can_dasy ~= true then
+					local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+					if not hrp then
+						zavali_eblo = false
 						return
 					end
 
-					if zavali_eblo then
+					cancelTween()
+					currentTween = TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Linear), {
+						CFrame = CFrame.new(RADIO_HOUSE),
+					})
+					currentTween:Play()
+
+					waitTweenDone(token)
+
+					while CurrentObjective.Value == "Listen to the radio" or CurrentObjective.Value == "Go inside your house" do
+						if killed or token ~= cancelToken or can_dasy ~= true then
+							break
+						end
+						task.wait(0.1)
+						fireclickdetector(workspace.Radio.ClickDetector)
+					end
+
+					cancelTween()
+					zavali_eblo = false
+
+				elseif CurrentObjective.Value == "Prepare for the night" then
+					zavali_eblo = true
+					local token = cancelToken
+
+					teleportPath(BED_POINT)
+
+					if killed or token ~= cancelToken then
+						zavali_eblo = false
 						return
 					end
 
-					if CurrentObjective.Value == "Listen to the radio" or CurrentObjective.Value == "Go inside your house" then
-						zavali_eblo = true
-						local token = cancelToken
-
-						teleportPath(RADIO_POINT)
-
+					while CurrentObjective.Value == "Prepare for the night" do
 						if killed or token ~= cancelToken or can_dasy ~= true then
-							zavali_eblo = false
-							return
+							break
 						end
-
-						local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-						if not hrp then
-							zavali_eblo = false
-							return
-						end
-
-						cancelTween()
-						currentTween = TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Linear), {
-							CFrame = CFrame.new(RADIO_HOUSE),
-						})
-						currentTween:Play()
-
-						waitTweenDone(token)
-
-						while CurrentObjective.Value == "Listen to the radio" or CurrentObjective.Value == "Go inside your house" do
-							if killed or token ~= cancelToken or can_dasy ~= true then
-								break
-							end
-							task.wait(0.1)
-							fireclickdetector(workspace.Radio.ClickDetector)
-						end
-
-						cancelTween()
-						zavali_eblo = false
-
-					elseif CurrentObjective.Value == "Prepare for the night" then
-						zavali_eblo = true
-						local token = cancelToken
-
-						teleportPath(BED_POINT)
-
-						if killed or token ~= cancelToken then
-							zavali_eblo = false
-							return
-						end
-
-						while CurrentObjective.Value == "Prepare for the night" do
-							if killed or token ~= cancelToken or can_dasy ~= true then
-								break
-							end
-							task.wait(0.1)
-							fireclickdetector(workspace.BedSkip.ClickDetector)
-						end
-
-						zavali_eblo = false
-
-					elseif CurrentObjective.Value == "Survive the night" then
-						zavali_eblo = true
-						local token = cancelToken
-
-						teleportPath(SURVIVE_POINT_1)
-
-						if killed or token ~= cancelToken or can_dasy ~= true then
-							zavali_eblo = false
-							return
-						end
-
-						local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-						if not hrp then
-							zavali_eblo = false
-							return
-						end
-
-						cancelTween()
-						currentTween = TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Linear), {
-							CFrame = CFrame.new(SURVIVE_POINT_2),
-						})
-						currentTween:Play()
-
-						waitTweenDone(token)
-
-						if killed or token ~= cancelToken or can_dasy ~= true then
-							zavali_eblo = false
-							return
-						end
-
-						while CurrentObjective.Value == "Survive the night" do
-							if killed or token ~= cancelToken or can_dasy ~= true then
-								break
-							end
-							local char = player.Character
-							if not char or not char:FindFirstChild("HumanoidRootPart") then
-								break
-							end
-							char.HumanoidRootPart.CFrame = CFrame.new(SURVIVE_POINT_2)
-							task.wait(0.1)
-						end
-
-						zavali_eblo = false
+						task.wait(0.1)
+						fireclickdetector(workspace.BedSkip.ClickDetector)
 					end
-				end)
 
-			end
-		end
-		if game:IsLoaded() then
-			fadwlkijbhs()
-		else
-			game.Loaded:Wait()
-			fadwlkijbhs()
+					zavali_eblo = false
+
+				elseif CurrentObjective.Value == "Survive the night" then
+					zavali_eblo = true
+					local token = cancelToken
+
+					teleportPath(SURVIVE_POINT_1)
+
+					if killed or token ~= cancelToken or can_dasy ~= true then
+						zavali_eblo = false
+						return
+					end
+
+					local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+					if not hrp then
+						zavali_eblo = false
+						return
+					end
+
+					cancelTween()
+					currentTween = TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Linear), {
+						CFrame = CFrame.new(SURVIVE_POINT_2),
+					})
+					currentTween:Play()
+
+					waitTweenDone(token)
+
+					if killed or token ~= cancelToken or can_dasy ~= true then
+						zavali_eblo = false
+						return
+					end
+
+					while CurrentObjective.Value == "Survive the night" do
+						if killed or token ~= cancelToken or can_dasy ~= true then
+							break
+						end
+						local char = player.Character
+						if not char or not char:FindFirstChild("HumanoidRootPart") then
+							break
+						end
+						char.HumanoidRootPart.CFrame = CFrame.new(SURVIVE_POINT_2)
+						task.wait(0.1)
+					end
+
+					zavali_eblo = false
+				end
+			end)
+
 		end
 	end
+	if game:IsLoaded() then
+		fadwlkijbhs()
+	else
+		game.Loaded:Wait()
+		fadwlkijbhs()
+	end
+end
+
+]])
