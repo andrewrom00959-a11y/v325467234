@@ -88,6 +88,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	UICorner2.CornerRadius = UDim.new(0.1, 0)
 	local function fadwlkijbhs()
 		if game.PlaceId == 14896802601 then
+			wait(1)
 			local Players = game:GetService("Players")
 			local RunService = game:GetService("RunService")
 			local TweenService = game:GetService("TweenService")
@@ -369,7 +370,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 					end
 
 					cancelTween()
-					currentTween = TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Linear), {
+					currentTween = TweenService:Create(hrp, TweenInfo.new(6, Enum.EasingStyle.Linear), {
 						CFrame = CFrame.new(RADIO_HOUSE),
 					})
 					currentTween:Play()
