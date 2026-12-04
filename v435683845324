@@ -4,6 +4,9 @@ _G.auto_farming2345 = true
 
 queue_on_teleport([[
 
+if game.PlaceId ~= 14896802601 then return end
+
+
 if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	if frame then
 		frame:Destroy()
@@ -40,7 +43,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	title.Position = UDim2.new(0.5, 0, 0.15, 0)
 	title.AnchorPoint = Vector2.new(0.5, 0.5)
 	title.BackgroundTransparency = 1
-	title.TextColor3 = color1
+	title.TextColor3 = Color3.fromRGB(255, 255, 255)
 	title.TextScaled = true
 	title.Text = "EZKA HUB AUTO FARM"
 	title.Font = Enum.Font.Sarpanch
@@ -52,7 +55,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	f.Parent = gui
 	f.Size = UDim2.new(0.4, 0, 0.005, 0)
 	f.Position = UDim2.new(0.5, 0, 0.25, 0)
-	f.BackgroundColor3 = color1
+	f.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	f.BorderSizePixel = 0
 	f.AnchorPoint = Vector2.new(0.5, 0)
 	local UICorner = Instance.new("UICorner")
@@ -65,8 +68,8 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	Stop_button.AnchorPoint = Vector2.new(0.5, 0.5)
 	Stop_button.TextScaled = true
 	Stop_button.Text = "Stop AutoFarm"
-	Stop_button.BackgroundColor3 = color2
-	Stop_button.TextColor3 = color1
+	Stop_button.BackgroundColor3 = Color3.fromRGB(150, 150, 150)
+	Stop_button.TextColor3 = Color3.fromRGB(255, 255, 255)
 	Stop_button.BorderSizePixel = 0
 	Stop_button.Font = Enum.Font.Sarpanch
 	Stop_button.MouseButton1Click:Connect(function()
@@ -78,7 +81,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 	title.Position = UDim2.new(0.5, 0, 0.67, 0)
 	title.AnchorPoint = Vector2.new(0.5, 1)
 	title.BackgroundTransparency = 1
-	title.TextColor3 = color2
+	title.TextColor3 = Color3.fromRGB(150, 150, 150)
 	title.TextScaled = true
 	title.Text = "You can be AFK, we'll take care of everything."
 	title.Font = Enum.Font.Sarpanch
