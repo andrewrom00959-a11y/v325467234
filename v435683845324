@@ -1,8 +1,8 @@
-print("test")
 if _G.auto_farming2345 == true then return end
 _G.auto_farming2345 = true
 
 if game.PlaceId ~= 14896802601 then return end
+if game.PlaceId ~= 124095328182831 then return end
 
 
 if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
@@ -465,9 +465,140 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 					zavali_eblo = false
 				end
 			end)
-
+		elseif game.PlaceId == 124095328182831 then
+			wait(1)	
+			while not game.Players.Character do
+				task.wait(0.1)
+			end
+			while not game.Players.Character:FindFirstChild("HumanoidRootPart") do
+				task.wait(0.1)
+			end
+			
+			
+			local stop_working_mans_auto = false
+			game.RenderStepped:Connect(function()
+				
+				local retry_button = game:GetService("Players").LocalPlayer.PlayerGui:WaitForChild("DialogueUI"):WaitForChild("RetryButton")
+				
+				if retry_button.TextTransparency == 0 then
+					game:GetService("ReplicatedStorage").Remotes.Retry:FireServer()
+				end
+				
+				if stop_working_mans_auto == false then
+					
+					if game.ReplicatedStorage.End.Value == false then
+						
+						
+						
+						
+						
+						local player = game.Players.LocalPlayer
+						if not player then return end
+						local character = player.Character
+						if not character then return end
+						local humanoidrootpart412 = character:FindFirstChild("HumanoidRootPart")
+						if not humanoidrootpart412 then return end
+						local CandyBowl = workspace:FindFirstChild("CandyBowl")
+						if CandyBowl then
+							local FakeCandyBag = workspace:FindFirstChild("FakeCandyBag")
+							if not FakeCandyBag then return end
+							local CandyBag = workspace:FindFirstChild("CandyBag")
+							if not CandyBag then
+								local po1 = CandyBowl:FindFirstChild("1")
+								local po2 = CandyBowl:FindFirstChild("2")
+								local po3 = CandyBowl:FindFirstChild("3")
+								if not po1 or not po2 or not po3 then return end
+								local po1v2 = po1:FindFirstChild("Decal")
+								local po2v2 = po2:FindFirstChild("Decal")
+								local po3v2 = po3:FindFirstChild("Decal")
+								if not po1v2 or not po2v2 or not po3v2 then return end
+								if po1v2.Transparency == 1 and po2v2.Transparency == 1 and po3v2.Transparency == 1 then
+									auto_candy_boil_cd = true
+									fireclickdetector(FakeCandyBag.ClickDetector)
+									wait(0.6)
+									while CandyBowl.ClickDetector.MaxActivationDistance == 0 do
+										task.wait()
+									end
+									fireclickdetector(CandyBowl.ClickDetector)
+									wait(1)
+									auto_candy_boil_cd = false
+								end
+							end
+						end
+						
+						
+						
+						local Danger = game.Players.LocalPlayer.Character:FindFirstChild("Danger")
+						if Danger then
+							Danger.Value = 0
+						end
+						
+						
+						
+						game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-86.7585526, 36.9935989, 254.511276, -0.00317433896, 1.47438395e-09, 0.999994934, 5.28914335e-09, 1, -1.45760171e-09, -0.999994934, 5.28448973e-09, -0.00317433896)
+						local PumpkinBucket = game.Players.LocalPlayer.Backpack:FindFirstChild("PumpkinBucket") or game.Players.LocalPlayer.Character:FindFirstChild("PumpkinBucket")
+						if not PumpkinBucket then
+							local CandyBowl = workspace:FindFirstChild("CandyBowl")
+							if CandyBowl then
+								local hasI = CandyBowl:FindFirstChild("1"):WaitForChild("Decal").Transparency == 0 or CandyBowl:FindFirstChild("2"):WaitForChild("Decal").Transparency == 0 or CandyBowl:FindFirstChild("3"):WaitForChild("Decal").Transparency == 0
+								if hasI then
+									local CandyBowlClick = CandyBowl:FindFirstChild("ClickDetector")
+									if CandyBowlClick then
+										fireclickdetector(CandyBowlClick)
+									end
+								end
+							end
+						end
+						local FrontDoor = workspace:FindFirstChild("FrontDoor")
+						if FrontDoor then
+							local SoundPart = FrontDoor:FindFirstChild("SoundPart")
+							if SoundPart then
+								local KSound = SoundPart:FindFirstChild("DoorKnock")
+								if KSound then
+									if KSound.Playing == true then
+										local Hitbox = FrontDoor:FindFirstChild("Hitbox")
+										if Hitbox then
+											local HitboxClick = Hitbox:FindFirstChild("ClickDetector")
+											if HitboxClick then
+												stop_working_mans_auto = true
+												fireclickdetector(HitboxClick)
+												wait(1)
+												local is_kid = nil
+												local Growling = SoundPart:FindFirstChild("Growling")
+												if Growling then
+													if Growling.Playing == true then
+														is_kid = false
+													else
+														is_kid = true
+													end
+												end
+												can_door = false
+												local DialogueUI = game.Players.LocalPlayer.PlayerGui:FindFirstChild("DialogueUI")
+												if is_kid == true then
+													DialogueUI.IgnoreButton.Visible = false
+													DialogueUI.OpenButton.Visible = false
+													game.ReplicatedStorage.Remotes.Choice:FireServer(true)
+												else
+													DialogueUI.IgnoreButton.Visible = false
+													DialogueUI.OpenButton.Visible = false
+													game.ReplicatedStorage.Remotes.Choice:FireServer(false)
+												end
+												wait(7)
+												stop_working_mans_auto = false
+											end
+										end
+									end
+								end
+							end
+						end
+					else
+						game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-60.35173416137695, 20.193028450012207, 205.42343139648438)
+					end
+				end	
+			end)
 		end
 	end
+	
 	if game:IsLoaded() then
 		fadwlkijbhs()
 	else
