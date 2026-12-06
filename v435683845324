@@ -1,3 +1,4 @@
+--asd
 if _G.auto_farming2345 == true then return end
 _G.auto_farming2345 = true
 
@@ -468,10 +469,10 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 			end)
 		elseif game.PlaceId == 124095328182831 then
 			wait(1)	
-			while not game.Players.Character do
+			while not game.Players.LocalPlayer.Character do
 				task.wait(0.1)
 			end
-			while not game.Players.Character:FindFirstChild("HumanoidRootPart") do
+			while not game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") do
 				task.wait(0.1)
 			end
 			
