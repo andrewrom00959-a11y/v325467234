@@ -101,7 +101,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 			local BED_POINT = Vector3.new(-40.800392150878906, 23.799976348876953, -75.90068054199219)
 			local SURVIVE_POINT_1 = Vector3.new(3.1013498306274414, 26.199953079223633, -63.3094482421875)
 			local SURVIVE_POINT_2 = Vector3.new(6.659876346588135, 26.1999568939209, -64.8821792602539)
-
+			local slowglobepoint = Vector3.new(-42.36502456665039, 7.79997444152832, -80.76432800292969)
 			local can_dasy = true
 			local zavali_eblo = false
 			local currentTween = nil
@@ -381,7 +381,26 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 				elseif CurrentObjective.Value == "Prepare for the night" then
 					zavali_eblo = true
 					local token = cancelToken
-
+				
+					local Christmas = workspace:FindFirstChild("Christmas")
+					if Christmas then
+						local SnowGlobe = Christmas:FindFirstChild("SnowGlobe")
+						if SnowGlobe then
+							local Detector = SnowGlobe:FindFirstChild("Detector")
+							if Detector then
+								local ClickDetector = Detector:FindFirstChild("ClickDetector")
+								if ClickDetector then
+									teleportPath(slowglobepoint)
+									
+									fireclickdetector(ClickDetector)
+								end
+							end
+						end
+					end
+					
+	
+					
+					
 					teleportPath(BED_POINT)
 
 					if killed or token ~= cancelToken then
