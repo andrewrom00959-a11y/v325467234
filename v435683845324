@@ -1,4 +1,4 @@
---asd
+--124
 if _G.auto_farming2345 == true then return end
 _G.auto_farming2345 = true
 
@@ -478,7 +478,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 			
 			
 			local stop_working_mans_auto = false
-			game.RenderStepped:Connect(function()
+			game:GetService("RunService").RenderStepped:Connect(function()
 				
 				local retry_button = game:GetService("Players").LocalPlayer.PlayerGui:WaitForChild("DialogueUI"):WaitForChild("RetryButton")
 				
