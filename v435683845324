@@ -457,7 +457,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 							break
 						end
 						char.HumanoidRootPart.CFrame = CFrame.new(SURVIVE_POINT_2)
-						char.HumanoidRootPart.Anrored = true
+						char.HumanoidRootPart.Anchored = true
 						task.wait(0.1)
 					end
 
