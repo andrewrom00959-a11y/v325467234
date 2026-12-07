@@ -1,8 +1,8 @@
---12412
+--1
 if _G.auto_farming2345 == true then return end
 _G.auto_farming2345 = true
 
-if game.PlaceId == 124095328182831 or game.PlaceId == 14896802601 then return end
+if game.PlaceId == 124095328182831 or game.PlaceId == 14896802601 then
 
 
 
@@ -606,4 +606,7 @@ if os.time() - tonumber(readfile("ezka/auto_farm.txt")) < 17 then
 		game.Loaded:Wait()
 		fadwlkijbhs()
 	end
+end
+
+
 end
